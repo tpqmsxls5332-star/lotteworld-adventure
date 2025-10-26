@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>오늘의 매직 메시지</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #fff6ff, #e8e9ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 24px 20px;
+    max-width: 340px;
+    width: 90%;
+  }
+
+  img.character {
+    width: 120px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 16px;
+  }
+
+  .message {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin: 10px 0 20px;
+    font-weight: 600;
+  }
+
+  button {
+    background: linear-gradient(90deg, #7266ff, #ff7fd3);
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img id="charImg" class="character" src="" alt="캐릭터 얼굴">
+    <div id="message" class="message">오늘의 매직 메시지를 불러오는 중... ✨</div>
+    <button onclick="closeMsg()">OK</button>
+  </div>
+
+<script>
+  const messages = [
+    { img: "https://adventure.lotteworld.com/assets/sub_intro_character_01-BL0ckCqb.png", text: "로티가 전해요 💫 오늘은 웃는 얼굴에 마법이 깃들어요!" },
+    { img: "https://adventure.lotteworld.com/assets/sub_intro_character_02-DMZEBbgV.png", text: "로리가 속삭여요 🌸 당신의 하루엔 행운의 향기가 퍼지고 있어요." },
+    { img: "https://adventure.lotteworld.com/assets/sub_intro_character_03-DqhbaBfi.png", text: "모리스가 말해요 🎡 오늘은 새로운 모험이 기다리고 있어요!" },
+    { img: "https://adventure.lotteworld.com/assets/sub_intro_character_04-JTlEPhTN.png", text: "샤론켓이 응원해요 🌈 오늘의 행운색은 하늘색이에요." }
+  ];
+
+  function showRandomMessage() {
+    const random = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("charImg").src = random.img;
+    document.getElementById("message").textContent = random.text;
+  }
+
+  function closeMsg() {
+    window.close(); // 모바일에서는 작동하지 않을 수도 있음
+    alert("마법의 메시지를 확인했어요! ✨");
+  }
+
+  showRandomMessage();
+</script>
+</body>
+</html>
